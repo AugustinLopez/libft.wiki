@@ -1,0 +1,21 @@
+# BZERO
+
+## Introduction
+
+From [The Open Group Base Specifications issue 6, 2004](pubs.opengroup.org/onlinepubs/009695399/):
+
+    #include <strings.h>
+    void *bzero(void *s, size_t n);
+
++ The *bzero*() function shall place *n* zero-valued bytes in the area pointed to by *s*.
++ The *bzero*() function shall not return a value.
++ No error are defined.
+
+## Notes
+
+This official version of this function is depreciated. The following code are equivalent:
+
+	ft_bzero(s, n);
+	ft_memset(s, 0, n);
+	
+Please refer to the [*memset*]( https://github.com/AugustinLopez/libft/wiki/memset )() page.
