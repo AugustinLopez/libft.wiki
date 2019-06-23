@@ -141,4 +141,4 @@ The following implementation is written for a *x64* architecture (*N* = 8) with 
 + [GNU libc memset]( https://github.com/lattera/glibc/blob/master/string/memset.c )
 
 ## Further reading
-+ [Memset and Dead Store Elimination]( https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-yang.pdf )
++ [Dead Store Elimination (Still) Considered Harmful]( https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-yang.pdf ): Zhaomo Yang, Brian Johannesmeyer, Anders Trier Olesen, Sorin Lerner, Kirill Levchenko. 26th USENIX Security Symposium. August 2017.
