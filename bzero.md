@@ -2,7 +2,7 @@
 
 ## Introduction
 
-From [The Open Group Base Specifications issue 6, 2004]( pubs.opengroup.org/onlinepubs/009695399/ ):
+From [The Open Group Base Specifications issue 6, 2004]( https://pubs.opengroup.org/onlinepubs/009695399/ ):
 
     #include <strings.h>
     void *bzero(void *s, size_t n);
