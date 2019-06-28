@@ -2,7 +2,7 @@
 
 ## Introduction
 
-From [The Open Group Base Specifications issue 7, 2018]( pubs.opengroup.org/onlinepubs/9699919799/ ):
+From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.org/onlinepubs/9699919799/ ):
 
     #include <string.h>
 
