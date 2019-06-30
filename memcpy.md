@@ -147,9 +147,8 @@ Improving performances in this case is possible at the cost of increased code si
 
 
 # Other implementations
-+ [Some example implementations of memset]( https://github.com/Smattr/memset )
-+ [MUSL libc memset]( http://git.musl-libc.org/cgit/musl/tree/src/string/memset.c )
-+ [GNU libc memset]( https://github.com/lattera/glibc/blob/master/string/memset.c )
++ [MUSL libc memcpy]( https://github.com/esmil/musl/blob/master/src/string/memcpy.c )
++ [GNU libc memcpy]( https://github.com/lattera/glibc/blob/master/string/memcpy.c )
 
 # Further reading
-+ [Dead Store Elimination (Still) Considered Harmful]( https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-yang.pdf ): Zhaomo Yang, Brian Johannesmeyer, Anders Trier Olesen, Sorin Lerner, Kirill Levchenko. 26th USENIX Security Symposium. August 2017.
++ [Optimizing Memcpy improves speed]( https://www.embedded.com/design/configurable-systems/4024961/Optimizing-Memcpy-improves-speed ): Michael Morrow, April 2004.
