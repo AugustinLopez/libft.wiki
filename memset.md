@@ -1,6 +1,4 @@
-# MEMSET
-
-## Introduction
+# Introduction
 
 From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.org/onlinepubs/9699919799/ ):
 
@@ -12,7 +10,7 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 + The *memset*() function shall return *s*; no return value is reversed to indicate an error.
 + No error are defined.
 
-## Basic implementation
+# Basic implementation
 
 A straightforward implementation of *memset*() uses the C data type *char* to write **1 byte per iteration**. 
 
@@ -28,7 +26,7 @@ A straightforward implementation of *memset*() uses the C data type *char* to wr
 		return (s);
 	}
 
-## Improved implementation
+# Improved implementation
 
 + It is usually possible to write ***N* bytes per iteration** without increasing the time length of the iteration.
 The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(computer_architecture) ).
@@ -72,7 +70,7 @@ The following implementation is written for a *x64* architecture (*N* = 8) with 
 		return (s);
 	}
 
-## Speed tests comparison
+# Speed tests comparison
 
 + Result are a percentage of the performance against a glibc memset [*ldd (Ubuntu GLIBC 2.27-3ubuntu1) 2.27*].
 + Compiler is *gcc* [*(Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0*].
@@ -132,10 +130,10 @@ The following implementation is written for a *x64* architecture (*N* = 8) with 
 		printf("%zu\n", i);
 	}
 
-## Other implementations
+# Other implementations
 + [Some example implementations of memset]( https://github.com/Smattr/memset )
 + [MUSL libc memset]( http://git.musl-libc.org/cgit/musl/tree/src/string/memset.c )
 + [GNU libc memset]( https://github.com/lattera/glibc/blob/master/string/memset.c )
 
-## Further reading
+# Further reading
 + [Dead Store Elimination (Still) Considered Harmful]( https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-yang.pdf ): Zhaomo Yang, Brian Johannesmeyer, Anders Trier Olesen, Sorin Lerner, Kirill Levchenko. 26th USENIX Security Symposium. August 2017.
