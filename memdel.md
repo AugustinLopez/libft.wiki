@@ -1,6 +1,4 @@
-# MEMDEL
-
-## Introduction
+# Introduction
 
 From the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master/rcs/libft.pdf ):
 
@@ -19,7 +17,7 @@ From the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master
 + The *ft_memdel*() function shall not return a value.
 + No error are defined.
 
-## Implementation
+# Implementation
 
 	#include <stdlib.h>
 	
@@ -43,9 +41,13 @@ A second non-requested behavior was originally present:
 This behavior prevented the function from crashing if a *NULL ap* parameter was sent.
 But it would hide errors in an abnormal scenario.
 
-## Note
+# Note
 
 In order to free a *ptr* pointer with *memdel*(), it is recommended to use the following format.
 It ensures the intended behavior of the function without triggering compiler warning(s):
 	
 	memdel((void **)&ptr);
+
+# Further Reading
++ [Dangling pointer]( https://en.wikipedia.org/wiki/Dangling_pointer )
++ [Common Weakness - Use After Free]( https://cwe.mitre.org/data/definitions/416.html ) : CWE - The MITRE Corporation
