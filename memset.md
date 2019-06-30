@@ -32,6 +32,7 @@ A straightforward implementation of *memset*() uses the C data type *char* to wr
 The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(computer_architecture) ).
 + However, the time length of the iteration will increase if the memory [is misaligned]( https://en.wikipedia.org/wiki/Data_structure_alignment ).
 + Moreoever, most compiler have optimization rules specific to *memset*() behavior. Our basic implementation is easy to identify as a *memset*(); it might not be the case for a complex one.
++ Optimization such as [loop unrolling]( https://en.wikipedia.org/wiki/Loop_unrolling ) are left to the compiler.
 
 The following implementation is written for a *x64* architecture (*N* = 8) with potential memory misalignement.
 

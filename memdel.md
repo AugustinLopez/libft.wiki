@@ -13,7 +13,7 @@ From the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master
 	#include <stdlib.h>
 	void	ft_memdel(void **ap);
 
-+ The *ft_memdel*() shall free the pointer *\*ap* and set its value to *NULL*.
++ The *ft_memdel*() shall free the object pointed to by *\*ap* and set the value of the pointer *\*ap* to *NULL*.
 + The *ft_memdel*() function shall not return a value.
 + No error are defined.
 
@@ -32,7 +32,7 @@ From the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master
 This implementation introduces one non-requested behavior:
 
 1.	**A *NULL \*ap* pointer causes the function to end immediately.**
-The variable *\*ap* might have been set to *NULL* by a previous call to *memdel*().
+The pointer *\*ap* might have been set to *NULL* by a previous call to *memdel*().
 This behavior helps preventing *double free* by making subsequent call to *memdel*() safe.
 
 A second non-requested behavior was originally present:
@@ -43,7 +43,7 @@ But it would hide errors in an abnormal scenario.
 
 # Note
 
-In order to free a *ptr* pointer with *memdel*(), it is recommended to use the following format.
+In order to free an object pointed to by *ptr* with *memdel*(), it is recommended to use the following format.
 It ensures the intended behavior of the function without triggering compiler warning(s):
 	
 	memdel((void **)&ptr);
