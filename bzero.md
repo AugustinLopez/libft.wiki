@@ -3,7 +3,7 @@
 From [The Open Group Base Specifications issue 6, 2004]( https://pubs.opengroup.org/onlinepubs/009695399/ ):
 
     #include <strings.h>
-    void *bzero(void *s, size_t n);
+    void bzero(void *s, size_t n);
 
 + The *bzero*() function shall place *n* zero-valued bytes in the area pointed to by *s*.
 + The *bzero*() function shall not return a value.
