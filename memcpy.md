@@ -37,7 +37,6 @@ The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(c
 + However, the time length of the iteration will increase if the memory [is misaligned]( https://en.wikipedia.org/wiki/Data_structure_alignment ).
 + Moreover, optimization becomes **more** complex and architecture-dependent (involving concept such as [endianness]( https://en.wikipedia.org/wiki/Endianness ) ) 
 if the *destination* and *source* memory are not aligned between themselves.
-+ Optimization relying on [buffer overflow]( https://en.wikipedia.org/wiki/Buffer_overflow ), [buffer over-read]( https://en.wikipedia.org/wiki/Buffer_over-read ) and other undefined behaviors will not be used for this implementation.
 + Optimization such as [loop unrolling]( https://en.wikipedia.org/wiki/Loop_unrolling ) are left to the compiler.
 
 The following implementation is written for a *x64* architecture (*N* = 8) with potential memory misalignement. 
