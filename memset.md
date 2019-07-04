@@ -12,15 +12,15 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 
 # Basic implementation
 
-A straightforward implementation of *memset*() uses the C data type *char* to write **1 byte per iteration**. 
+A straightforward implementation of *memset*() uses the C data type * unsigned char* to write **1 byte per iteration**. 
 
 	#include <string.h>
 	
 	void	*ft_memset(void *s, int c, size_t n)
 	{
-		char	*pc;
+		unsigned char	*pc;
 
-		pc = (char *)s;
+		pc = (unsigned char *)s;
 		while (n--)
 			*pc++ = (char)c;
 		return (s);
@@ -41,9 +41,9 @@ The following implementation is written for a *x64* architecture (*N* = 8) with 
 	{
 		long long	mask;
 		long long	*pll;
-		char		*pc;
+		unsigned char	*pc;
 		
-		pc = (char *)s;
+		pc = (unsigned char *)s;
 		if (n >= 8)
 		{
 			//memory alignement loop
@@ -53,7 +53,7 @@ The following implementation is written for a *x64* architecture (*N* = 8) with 
 				--n;
 			}
 			//bitmask to be copied at each iteration
-			mask = (char)c;
+			mask = (unsigned char)c;
 			mask = (mask << 8) | mask;
 			mask = (mask << 16) | mask;
 			mask = (mask << 32) | mask;
@@ -63,10 +63,10 @@ The following implementation is written for a *x64* architecture (*N* = 8) with 
 				*pll++ = mask;
 				n -= 8;
 			}
-			pc = (char *)pll;
+			pc = (unsigned char *)pll;
 		}
 		while (n--)
-			*pc++ = (char)c;
+			*pc++ = (unsigned char)c;
 		return (s);
 	}
 
@@ -105,16 +105,17 @@ The following implementation is written for a *x64* architecture (*N* = 8) with 
 
 ### Test function
 
-	# include <stdio.h>
-	# include <time.h>
+	#include <stdio.h>
+	#include <string.h>
+	#include <stdlib.h>
+	#include <time.h>
 
-	void	memset_speed_test(int len, int second, char *buff,
-							void *(mem)(void *, int, size_t))
+	void	memset_speed_test(int len, int second, char *buff, void *(mem)(void *, int, size_t))
 	{
-		clock_t			chrono;
-		clock_t			start;
-		unsigned char		chr;
-		size_t			i;
+		clock_t		chrono;
+		clock_t		start;
+		unsigned char	chr;
+		size_t		i;
 
 		chrono = 0;
 		chr = 0;
