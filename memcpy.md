@@ -37,7 +37,6 @@ The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(c
 + However, the time length of the iteration will increase if the memory [is misaligned]( https://en.wikipedia.org/wiki/Data_structure_alignment ).
 + Moreover, optimization becomes **more** complex and architecture-dependent (involving concept such as [endianness]( https://en.wikipedia.org/wiki/Endianness ) ) 
 if the *destination* and *source* memory are not aligned between themselves.
-+ Optimization relying on [buffer overflow]( https://en.wikipedia.org/wiki/Buffer_overflow ), [buffer over-read]( https://en.wikipedia.org/wiki/Buffer_over-read ) and other undefined behaviors will not be used for this implementation.
 + Optimization such as [loop unrolling]( https://en.wikipedia.org/wiki/Loop_unrolling ) are left to the compiler.
 
 The following implementation is written for a *x64* architecture (*N* = 8) with potential memory misalignement. 
@@ -85,7 +84,7 @@ Improving performances in this case is possible at the cost of increased code si
 + Result are a percentage of the performance against a glibc memcpy [*ldd (Ubuntu GLIBC 2.27-3ubuntu1) 2.27*].
 + Compiler is *gcc* [*(Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0*]. 
 + Test runtime is 5 seconds for each size. See code below.
-+ With the *-O3* flag, gcc replaces our implementation of *memcpy*() with its own. Using the *-fno-builtin* flag prevents this behavior.
++ With the *-O3* flag, gcc may replace some of our implementation with its own. Using the *-fno-builtin* flag prevents this behavior.
 
 
 ### Basic implementation & improved implementation without aligned memory

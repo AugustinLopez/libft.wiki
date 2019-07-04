@@ -31,7 +31,6 @@ A straightforward implementation of *memset*() uses the C data type *char* to wr
 + It is usually possible to write ***N* bytes per iteration** without increasing the time length of the iteration.
 The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(computer_architecture) ).
 + However, the time length of the iteration will increase if the memory [is misaligned]( https://en.wikipedia.org/wiki/Data_structure_alignment ).
-+ Moreoever, most compiler have optimization rules specific to *memset*() behavior. Our basic implementation is easy to identify as a *memset*(); it might not be the case for a complex one.
 + Optimization such as [loop unrolling]( https://en.wikipedia.org/wiki/Loop_unrolling ) are left to the compiler.
 
 The following implementation is written for a *x64* architecture (*N* = 8) with potential memory misalignement.
@@ -76,7 +75,7 @@ The following implementation is written for a *x64* architecture (*N* = 8) with 
 + Result are a percentage of the performance against a glibc memset [*ldd (Ubuntu GLIBC 2.27-3ubuntu1) 2.27*].
 + Compiler is *gcc* [*(Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0*].
 + Test runtime is 5 seconds for each size. See code below.
-+ With the *-O3* flag, gcc replaces our implementation of *memset*() with its own. Using the *-fno-builtin* flag prevents this behavior.
++ With the *-O3* flag, gcc may replace some of our implementation with its own. Using the *-fno-builtin* flag prevents this behavior.
 
 
 ### Basic implementation
