@@ -6,8 +6,7 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 
     void *memccpy(void *restrict s1, const void *restrict s2, int c, size_t n);
 
-+ The *memccpy*() function shall copy bytes from memory area *s2* into *s1*, stopping after the first occurence of byte *c* (converted to an **unsigned char**) is copied, or after *n* bytes are copied, whichever come first. If copying takes place between objects that overlap, the bheavior is undefined.
-If copying takes place between objects that overlap, the behavior is undefined.
++ The *memccpy*() function shall copy bytes from memory area *s2* into *s1*, stopping after the first occurence of byte *c* (converted to an **unsigned char**) is copied, or after *n* bytes are copied, whichever come first. If copying takes place between objects that overlap, the behavior is undefined.
 + The *memccpy*() function shall return a pointer to the byte after the copy if *c* in *s1*, or a null pointer if *c* was not found in the first *n* bytes of *s2*.
 + No errors are defined.
 
