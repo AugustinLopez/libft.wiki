@@ -11,123 +11,113 @@ If copying takes place between objects that overlap, the behavior is undefined.
 + The *memcpy*() function shall return *s1*; no return value is reversed to indicate an error.
 + No error are defined.
 
-# Basic implementation
+# Implementation
 
-A straightforward implementation of *memcpy*() uses the C data type *char* to copy **1 byte per iteration**. 
+*For more information, please refer to the [Optimization Concepts]( https://github.com/AugustinLopez/libft/wiki/Optimization_Concepts ) page.*
+
+### Basic implementation
 
 	#include <string.h>
 	
 	void	*ft_memcpy(void *restrict s1, const void *restrict s2, size_t n)
 	{
-		char	*dst;
-		char	*src;
-
-		dst = (char *)s1;
-		src = (char *)s2;
+		unsigned char	*cs1;
+		unsigned char	*cs2;
+	
+		cs1 = (unsigned char *)s1;
+		cs2 = (unsigned char *)s2;
 		while (n--)
-			*dst++ = *src++;
+			*cs1++ = *cs2++;
 		return (s1);
 	}
 
-
-# Improved implementation
-
-+ It is usually possible to write ***N* bytes per iteration** without increasing the time length of the iteration.
-The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(computer_architecture) ).
-+ However, the time length of the iteration will increase if the memory [is misaligned]( https://en.wikipedia.org/wiki/Data_structure_alignment ).
-+ Moreover, optimization becomes **more** complex and architecture-dependent (involving concept such as [endianness]( https://en.wikipedia.org/wiki/Endianness ) ) 
-if the *destination* and *source* memory are not aligned between themselves.
-+ Optimization such as [loop unrolling]( https://en.wikipedia.org/wiki/Loop_unrolling ) are left to the compiler.
-
-The following implementation is written for a *x64* architecture (*N* = 8) with potential memory misalignement. 
-**Performances will not increase if** the *source* and the *destination* are misaligned between themselves.
-Improving performances in this case is possible at the cost of increased code size and complexity: see *Other implementations* section below.
-
+### Improved implementation
 
 	#include <string.h>
+	#include <stdint.h>
 
 	void	*ft_memcpy(void *restrict s1, const void *restrict s2, size_t n)
 	{
-		char		*cdst;
-		char		*csrc;
-		long long	*lldst;
-		long long	*llsrc;
+		unsigned char	*cs1;
+		unsigned char	*cs2;
+		uint64_t		*lls1;
+		uint64_t		*lls2;
 	
-		cdst = (char *)s1;
-		csrc = (char *)s2;
-		if ((n >= 8) && (((long long)s1 & 0x7) == ((long long)s2 & 0x7)))
+		cs1 = (unsigned char *)s1;
+		cs2 = (unsigned char *)s2;
+		if ((n >= 8) && (((uintptr_t)s1 & 0x7) == ((uintptr_t)s2 & 0x7)))
 		{
-			while ((long long)cdst & 0x7)
+			while ((uintptr_t)cs1 & 0x7)
 			{
-				*cdst++ = *csrc++;
+				*cs1++ = *cs2++;
 				--n;
 			}
-			lldst = (long long *)cdst;
-			llsrc = (long long *)csrc;
+			lls1 = (uint64_t *)cs1;
+			lls2 = (uint64_t *)cs2;
 			while (n >= 8)
 			{
-				*lldst++ = *llsrc++;
+				*lls1++ = *lls2++;
 				n -= 8;
 			}
-			cdst = (char *)lldst;
-			csrc = (char *)llsrc;
+			cs1 = (unsigned char *)lls1;
+			cs2 = (unsigned char *)lls2;
 		}
 		while (n--)
-			*cdst++ = *csrc++;
+			*cs1++ = *cs2++;
 		return (s1);
 	}
 
-
-
-# Speed tests comparison
+# Speed tests
 
 + Result are a percentage of the performance against a glibc memcpy [*ldd (Ubuntu GLIBC 2.27-3ubuntu1) 2.27*].
 + Compiler is *gcc* [*(Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0*]. 
-+ Test runtime is 5 seconds for each size. See code below.
-+ With the *-O3* flag, gcc may replace some of our implementation with its own. Using the *-fno-builtin* flag prevents this behavior.
++ for each size the test runtime is 5 seconds.
++ Memory is aligned.
 
+### Basic implementation
 
-### Basic implementation & improved implementation without aligned memory
+| Size\flag 	| -O3 -fno-builtin  |    -O2   	|  -Os  |(none)		|
+|-----------	|----------------:	|--------:	|----:	|--------:	|
+| 1         	|        99%       	|  101%  	| 100% 	|   99%  	|
+| 10        	|        99%       	|  102%  	| 100% 	|   98%  	|
+| 100       	|        99%       	|  100%  	|  96% 	|   88%   	|
+| 1K        	|        97%       	|   76%  	|  75% 	|   40%   	|
+| 10K       	|        96%       	|   30%  	|  27% 	|    7%   	|
+| 100K      	|       100%       	|   15%  	|  12% 	|    3%   	|
+| 1M        	|        83%       	|   15%  	|  12% 	|    3%   	|
 
-| Size\flag 	|   -O3 -fno-builtin   	|    -O2    	|  -Os  |   (none)  	|
-|-----------	|:----------------:	|:--------:	|:----:	|:--------:	|
-| 1         	|        100       	|  100  	| 100 	|   99  	|
-| 10        	|        101       	|   99  	|  100 	|   98  	|
-| 100       	|        99        	|   98  	|  96 	|   87   	|
-| 1K        	|        96        	|   79  	|  75 	|   41   	|
-| 10K       	|        91        	|   31  	|  26 	|    7   	|
-| 100K      	|        102       	|   15  	|  12 	|    3   	|
-| 1M        	|        83        	|   14  	|  12 	|    3   	|
+### Improved implementation
 
-
-### Improved implementation with aligned memory
-
-| Size\flag 	|   -O3 -fno-builtin   	|  -O2  | -Os   |   (none)  	|
+| Size\flag 	| -O3 -fno-builtin 	|  -O2  | -Os   |   (none)	|
 |-----------	|:----------------:	|:---:	|:---:	|:------:	|
-| 1         	|        100       	| 101 	| 100 	|   99  	|
-| 10        	|        99        	| 101 	|  99 	|   100   	|
-| 100       	|        100       	| 100 	|  99 	|   97  	|
-| 1K        	|        98       	|  97 	|  96 	|   83   	|
-| 10K       	|        94       	|  85 	|  77 	|   37   	|
-| 100K      	|        103       	|  83 	|  69 	|   19   	|
-| 1M        	|        84        	|  77 	|  70 	|   19   	|
+| 1         	|        99%       	|  98% 	| 101% 	|    99%  	|
+| 10        	|        99%       	|  98% 	| 101% 	|    97%   	|
+| 100       	|        99%      	| 100% 	|  99% 	|    96%  	|
+| 1K        	|        98%       	|  98% 	|  94% 	|    83%   	|
+| 10K       	|        98%       	|  86% 	|  74% 	|    38%   	|
+| 100K      	|        99%       	|  85% 	|  61% 	|    19%  	|
+| 1M        	|        83%        |  77%	|  67% 	|    19%   	|
 
 ### Test function
 
-	# include <stdio.h>
 	# include <time.h>
+	# include <string.h>
+	# include <stdlib.h>
 
-	void	memcpy_speed_test(int len, int second, char *dst, char *src1,
-							char *src2, void *(mem)(void *, const void *, size_t))
+	size_t	memcpy_speed_test(int len, int second, void *(mem)(void *, const void *, size_t))
 	{
-		clock_t			chrono;
-		clock_t			start;
-		unsigned char	chr;
-		size_t			i;
+		clock_t			chrono = 0;
+		clock_t			start = 0;
+		size_t			i = 0;
+		void			*dst;
+		void			*src1;
+		void			*src2;
 
-		chrono = 0;
-		chr = 0;
-		i = 0;
+		dst = malloc(len);
+		src1 = malloc(len);
+		src2 = malloc(len);
+		if (!dst || !src1 || !src2)
+			exit(1);
 		memset(src1, 0xff, len);
 		memset(src2, 0, len);
 		memset(dst, 0, len);
@@ -141,9 +131,11 @@ Improving performances in this case is possible at the cost of increased code si
 			i++;
 			chrono = clock() - start;
 		}
-		printf("%zu\n", i);
+		free(dst);
+		free(src1);
+		free(src2);
+		return (i);
 	}
-
 
 # Other implementations
 + [MUSL libc memcpy]( https://github.com/esmil/musl/blob/master/src/string/memcpy.c )

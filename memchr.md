@@ -13,139 +13,133 @@ and stop at the first occurrence of *c* (if it is found in the initial *n* bytes
 + The *memchr*() function shall return a pointer to the located byte, or a null pointer if the byte is not found.
 + No errors are defined.
 
-# Basic implementation
+# Implementation
 
-A straightforward implementation of *memchr*() uses the C data type *char* to check **1 byte per iteration**.
+*For more information, please refer to the [Optimization Concepts]( https://github.com/AugustinLopez/libft/wiki/Optimization_Concepts ) page.*
+
+### Basic implementation
 
 	#include <string.h>
 
 	void	*ft_memchr(const void *s, int c, size_t n)
 	{
-		unsigned char	*pc;
+		const unsigned char	*pc;
 
-		pc = (unsigned char *)s;
+		pc = (const unsigned char *)s;
 		while (n--)
 		{
 			if (*pc == (unsigned char)c)
-				return (pc);
+				return ((void *)pc);
 			++pc;
 		}
 		return (NULL);
 	}
 	
-# Improved implementation
-+ It is usually possible to check ***N* bytes per iteration** without increasing the time length of the iteration.
-The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(computer_architecture) ).
-+ While we can check *N* bytes per iteration, we still need to return the address of the first occurence.
-+ The time length of the iteration will increase if the memory [is misaligned]( https://en.wikipedia.org/wiki/Data_structure_alignment ).
-+ Optimization such as [loop unrolling]( https://en.wikipedia.org/wiki/Loop_unrolling ) are left to the compiler.
-
-The following implementation is written for a *x64* architecture (*N* = 8) with potential memory misalignement.
+###  Improved implementation
 
 	#include <string.h>
+	#include <stdint.h>
 	
 	void	*memchr(const void *s, int c, size_t n)
 	{
-		unsigned char	*pc;
-		long long	*pll;
-		long long	one_each_byte;
-		long long	c_each_byte;
-		long long	loopword;
+		const unsigned char	*pc;
+		uint64_t	*pll;
+		uint64_t	one_each_byte;
+		uint64_t	c_each_byte;
+		uint64_t	zero_mask;
 
-		pc = (unsigned char *)s;
-		while ((long long)pc & 0x7)
+		pc = (const unsigned char *)s;
+		while ((uintptr_t)pc & 0x7)
 		{
 			if (*pc == (unsigned char)c)
-				return (pc);
+				return ((void *)pc);
 			++pc;
 			if (!--n)
 				return (NULL);
 		}
 		if (n >= 8)
 		{
-			pll = (long long *)pc;
+			pll = (uint64_t *)pc;
 			one_each_byte = 0x0101010101010101L;
 			c_each_byte = c | (c << 8);
 			c_each_byte |= c_each_byte << 16;
 			c_each_byte |= c_each_byte << 32;
 			while (*n >= 8)
 			{
-				loopword = *pll ^ c_each_byte;
-				if (((loopword - one_each_byte) & ~loopword) & (one_each_byte << 7))
+				zero_mask = *pll ^ c_each_byte;
+				if (((zero_mask - one_each_byte) & ~zero_mask) & (one_each_byte << 7))
 					break ;
 				pll++;
 				*n -= 8;
 			}
-			pc = (unsigned char *)pll;
+			pc = (const unsigned char *)pll;
 		}
 		while (n--)
 		{
 			if (*pc == (unsigned char)c)
-				return (pc);
+				return ((void *)pc);
 			++pc;
 		}
 		return (NULL);
 	}
 	
-# Speed tests comparison
+# Speed tests
 
-+ Result are a percentage of the performance against a glibc memchr [*ldd (Ubuntu GLIBC 2.27-3ubuntu1) 2.27*].
++ Results are a percentage of the performance against a glibc memchr [*ldd (Ubuntu GLIBC 2.27-3ubuntu1) 2.27*].
 + Compiler is *gcc* [*(Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0*].
-+ Test runtime is 5 seconds for each size. See code below.
-+ With the *-O3* flag, gcc may replace some of our implementation with its own. Using the *-fno-builtin* flag prevents this behavior.
++ for each size the test runtime is 5 seconds.
 
 ### Basic implementation
 
-| Size\flag 	|   -O3 -fno-builtin   	|    -O2    	|  -Os  |   (none)  	|
-|-----------	|:----------------:	|:--------:	|:----:	|:--------:	|
-| 1         	|        100       	|  101  	| 100 	|   99  	|
-| 10        	|        99        	|  101  	| 100 	|   99  	|
-| 100       	|        96        	|   96  	|  95 	|   87   	|
-| 1K        	|        80        	|   81  	|  74 	|   40   	|
-| 10K       	|        32        	|   32  	|  24 	|    7   	|
-| 100K      	|        9       	|   9  		|  6 	|    1   	|
-| 1M        	|        8        	|   9  		|  6 	|    1   	|
+| Size\flag 	|  -O3 -fno-builtin |    -O2   	|  -Os  |  (none) 	|
+|-----------	|----------------:	|--------:	|----:	|--------:	|
+| 1         	|       100%     	|  101%  	| 100% 	|   99%  	|
+| 10        	|        99%       	|  101%  	| 100% 	|   99%  	|
+| 100       	|        96%       	|   96%  	|  95% 	|   87%   	|
+| 1K        	|        80%       	|   81%  	|  74% 	|   40%   	|
+| 10K       	|        32%       	|   32%  	|  24% 	|    7%   	|
+| 100K      	|         9%     	|    9%		|   6% 	|    1%   	|
+| 1M        	|         8%      	|    9%		|   6% 	|    1%   	|
 
 
 ### Improved implementation
 
-| Size\flag 	|   -O3 -fno-builtin   	|  -O2  | -Os   |   (none)  	|
-|-----------	|:----------------:	|:---:	|:---:	|:------:	|
-| 1         	|        104       	| 99 	| 101 	|   99  	|
-| 10        	|        101       	| 100 	| 101 	|   99   	|
-| 100       	|        100       	| 99 	|  99	|   97   	|
-| 1K        	|        93       	|  92 	|  92 	|   77   	|
-| 10K       	|        61      	|  61 	|  62 	|   28   	|
-| 100K      	|        25       	|  25 	|  26 	|   7   	|
-| 1M        	|        26        	|  26 	|  27	|   7   	|
+| Size\flag 	| -O3 -fno-builtin 	|  -O2  | -Os   |   (none) 	|
+|-----------	|----------------:	|---:	|---:	|------:	|
+| 1         	|         99%      	|  99% 	| 101% 	|   99%  	|
+| 10        	|        100%      	| 100% 	| 101% 	|   99%   	|
+| 100       	|         99%      	|  99% 	|  99%	|   97%   	|
+| 1K        	|         93%     	|  92% 	|  92% 	|   77%   	|
+| 10K       	|         62%     	|  61% 	|  62% 	|   28%   	|
+| 100K      	|         25%      	|  25% 	|  26% 	|    7%   	|
+| 1M        	|         26%      	|  26% 	|  27%	|    7%   	|
 
 ### Test function
 
-	# include <stdio.h>
 	# include <time.h>
 	# include <string.h>
 	# include <stdlib.h>
-	# include <libft.h>
 
-	void	memchr_speed_test(int len, int second, char *buff,
-							void *(mem)(const void *, int, size_t))
+	size_t	memchr_speed_test(int len, int second, void *(mem)(const void *, int, size_t))
 	{
-		clock_t			chrono;
-		clock_t			start;
-		size_t			i;
-	
-		chrono = 0;
-		i = 0;
-		memset(buff, 0, len);
-		buff[len - 1] = 1;
+		clock_t			chrono = 0;
+		clock_t			start = 0;
+		size_t			i = 0;
+		void			*buff;
+
+		if (!(buff = malloc(len + 1)))
+			exit(1);
+		memset(buff, 0, len + 1);
+		((char *)buff)[len] = 1;
 		start = clock();
 		while (chrono < second * CLOCKS_PER_SEC)
 		{
-			mem(buff, 1, len);
+			mem(buff, 1, len + 1);
 			i++;
 			chrono = clock() - start;
 		}
-		printf("%zu\n", i);
+		free(buff);
+		return (i);
 	}
 
 # Other implementations

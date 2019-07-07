@@ -5,12 +5,12 @@ good performance are unlikely on other architecture.
 
 ### Table of contents
 
- + [Word Vs Byte](#word-vs-byte)
+ + [Loop Optimization](#loop-optimization)
  + [Data Alignment](#data-alignment)
  + [Buffer Over-Read](#buffer-over-read)
  + [*Further Reading*](#further-reading)
 
-# Word VS Byte
+# Loop Optimization
 
 ### Definition
 
@@ -70,7 +70,7 @@ attempt to read adjacent memory. A buffer over-read is a violation of of [memory
 
 On most computer architecture, the finer level of granularity at which a *bound checking* would be performed is the **aligned word** level.
 Most runtime error happens when attempting to access adjacent memory that are not on the same [**page**]( https://en.wikipedia.org/wiki/Page_(computer_memory) ).
-As such a *buffer over-read* will not cause problems on most architecture as long as certain conditions are met, starting with *memory alignment*
+A *buffer over-read* will not cause problems on most architecture as long as certain conditions are met, starting with *memory alignment*
 and well defined *stop condition*.
 
 String arrays are special because we rarely know their size in advance. It is likely that a *word loop* would read past the end of a string array into unauthorized memory,

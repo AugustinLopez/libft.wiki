@@ -6,161 +6,164 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 
     void *memccpy(void *restrict s1, const void *restrict s2, int c, size_t n);
 
-+ The *memccpy*() function shall copy bytes from memory area *s2* into *s1*, stopping after the first occurence of byte *c* (converted to an **unsigned char**) is copied, or after *n* bytes are copied, whichever come first. If copying takes place between objects that overlap, the behavior is undefined.
-+ The *memccpy*() function shall return a pointer to the byte after the copy if *c* in *s1*, or a null pointer if *c* was not found in the first *n* bytes of *s2*.
++ The *memccpy*() function shall copy bytes from memory area *s2* into *s1*, 
+stopping after the first occurrence of byte *c* (converted to an **unsigned char**)
+is copied, or after *n* bytes are copied, whichever come first. 
+If copying takes place between objects that overlap, the behavior is undefined.
++ The *memccpy*() function shall return a pointer to the byte after the copy  if *c*
+in *s1*, or a null pointer if *c* was not found in the first *n* bytes of *s2*.
 + No errors are defined.
 
-# Basic implementation
+# Implementation
 
-A straightforward implementation of *memccpy*() uses the C data type *unsigned char* to check and copy **1 byte per iteration**.
+*For more information, please refer to the [Optimization Concepts]( https://github.com/AugustinLopez/libft/wiki/Optimization_Concepts ) page.*
+
+### Basic implementation
 
 	#include <string.h>
 	
-	void	*ft_memccpy(void *s1, const void *s2, int c, size_t n)
+	void *ft_memccpy(void *restrict s1, const void *restrict s2, int c, size_t n)
 	{
-		unsigned char	*sdst;
-		unsigned char	*ssrc;
+		unsigned char	*cs1;
+		unsigned char	*cs2;
 
-		sdst = (unsigned char *)s1;
-		ssrc = (unsigned char *)s2;
+		cs1 = (unsigned char *)s1;
+		cs2 = (unsigned char *)s2;
 		while (n--)
 		{
-			*(sdst++) = *ssrc;
-			if (*(ssrc++) == (char)c)
-				return (sdst);
+			if ((*cs1 = *cs2) == (unsigned char)c)
+				return (cs1 + 1);
+			++cs1;
+			++cs2;
 		}
-		return (0);
+		return (NULL);
 	}
 
-# Improved implementation
-
-+ It is usually possible to write **\*N* bytes per iteration** without increasing the time length of the iteration.
-The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(computer_architecture) ).
-+ However, the time length of the iteration will increase if the memory [is misaligned]( https://en.wikipedia.org/wiki/Data_structure_alignment ).
-+ Moreover, optimization becomes **more** complex and architecture-dependent (involving concept such as [endianness]( https://en.wikipedia.org/wiki/Endianness ) )
-if the *destination* and *source* memory are not aligned between themselves.
-+ Optimization such as [loop unrolling]( https://en.wikipedia.org/wiki/Loop_unrolling ) are left to the compiler.
-
-The following implementation is written for a *x64* architecture (*N* = 8) with potential memory misalignement.
-**Performances will not increase if** the *source* and the *destination* are misaligned between themselves.
+### Improved implementation
 
 	#include <string.h>
-
-	void	*ft_memccpy(void *dst, const void *src, int c, size_t n)
+	#include <stdint.h>
+	
+	void	*ft_memccpy(void *restrict s1, const void *restrict s2, int c, size_t n)
 	{
-		unsigned char	*cdst;
-		unsigned char	*csrc;
-		long long		*lldst;
-		long long		*llsrc;
-		long long		one_each_byte;
-		long long		c_each_byte;
-		long long		loopword;
+		unsigned char	*cs1;
+		unsigned char	*cs2;
+		uint64_t		*lls1;
+		uint64_t		*lls2;
+		uint64_t		one_each_byte;
+		uint64_t		c_each_byte;
+		uint64_t		zero_mask;
 
-		cdst = (unsigned char *)dst;
-		csrc = (unsigned char *)src;
-		if ((n >= 8) && (((long long)dst & 0x7) == ((long long)src & 0x7)))
+		cs1 = (unsigned char *)s1;
+		cs2 = (unsigned char *)s2;
+		if ((n >= 8) && (((uintptr_t)s1 & 0x7) == ((uintptr_t)s2 & 0x7)))
 		{
-			while ((long long)cdst & 0x7)
+			while ((uintptr_t)cs1 & 0x7)
 			{
-				if ((*cdst = *csrc) == (unsigned char)c)
-					return (cdst + 1);
-				cdst++;
-				csrc++;
+				if ((*cs1 = *cs2) == (unsigned char)c)
+					return (cs1 + 1);
+				++cs1;
+				++cs2;
 				--n;
 			}
-			lldst = (long long *)cdst;
-			llsrc = (long long *)csrc;
+			lls1 = (uint64_t *)cs1;
+			lls2 = (uint64_t *)cs2;
 			one_each_byte = 0x0101010101010101L;
 			c_each_byte = (unsigned char)c | ((unsigned char)c << 8);
 			c_each_byte |= c_each_byte << 16;
 			c_each_byte |= c_each_byte << 32;
 			while (n >= 8)
 			{
-				loopword = *llsrc ^ c_each_byte;
-				if (((loopword - one_each_byte) & ~loopword) & (one_each_byte << 7))
+				zero_mask = *lls2 ^ c_each_byte;
+				if (((zero_mask - one_each_byte) & ~zero_mask) & (one_each_byte << 7))
 					break ;
-				*lldst++ = *llsrc++;
+				*lls1++ = *lls2++;
 				n -= 8;
 			}
-			cdst = (unsigned char *)lldst;
-			csrc = (unsigned char *)llsrc;
+			cs1 = (unsigned char *)lls1;
+			cs2 = (unsigned char *)lls2;
 		}
 		while (n--)
 		{
-			if ((*cdst = *csrc) == (unsigned char)c)
-				return (cdst + 1);
-			cdst++;
-			csrc++;
+			if ((*cs1 = *cs2) == (unsigned char)c)
+				return (cs1 + 1);
+			++cs1;
+			++cs2;
 		}
 		return (NULL);
 	}
 
-# Speed tests comparison
+# Speed tests
 
-+ Result are a percentage of the performance against a glibc memccpy [*GNU bash, version 3.2.57(1)-release (x86_64-apple-darwin18)*].
-+ Compiler is *gcc* [*Apple LLVM version 10.0.1 (clang-1001.0.46.4)*].
-+ Test runtime is 5 seconds for each size. See code below.
-+ With the *-O3* flag, gcc may replace some of our implementation with its own. Using the *-fno-builtin* flag prevents this behavior.
++ Result are a percentage of the performance against a glibc memccpy [*ldd (Ubuntu GLIBC 2.27-3ubuntu1) 2.27*].
++ Compiler is *gcc* [*(Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0*]. 
++ for each size the test runtime is 5 seconds.
++ Memory is aligned.
 
-### Basic implementation & improved implementation without aligned memory
+### Basic implementation
 
-| Size\flag 	|   -O3 -fno-builtin   	|    -O2    	|  -Os  |   (none)  	|
-|-----------	|:----------------:	|:--------:	|:----:	|:--------:	|
-| 1         	|        100       	|   98  	|  98 	|   98  	|
-| 10        	|        98       	|   98  	|  100 	|   95  	|
-| 100       	|        90        	|   89  	|  89 	|   68   	|
-| 1K        	|        48        	|   47  	|  45 	|   19   	|
-| 10K       	|        13        	|   13  	|  11 	|    3   	|
-| 100K      	|        10       	|   10  	|  9 	|    3   	|
-| 1M        	|        13        	|   15  	|  13 	|    3   	|
+| Size\flag 	|-O3 -fno-builtin  	|    -O2   	|  -Os  |  (none)   |
+|-----------	|----------------:	|--------:	|----:	|--------:	|
+| 1         	|        100%      	|   100%  	|  101%	|  100%  	|
+| 10        	|        100%      	|    99%  	|  101%	|   97% 	|
+| 100       	|         96%      	|    96%  	|  96% 	|   85%   	|
+| 1K        	|         72%      	|    71%  	|  73% 	|   36%   	|
+| 10K       	|         25%      	|    25%  	|  25% 	|    7%   	|
+| 100K      	|         13%      	|    13%  	|  13% 	|    3%   	|
+| 1M        	|         15%      	|    14%  	|  14% 	|    3%   	|
 
 
-### Improved implementation with aligned memory
+### Improved implementation
 
-| Size\flag 	|   -O3 -fno-builtin   	|  -O2  | -Os   |   (none)  	|
-|-----------	|:----------------:	|:---:	|:---:	|:------:	|
-| 1         	|        104       	| 103 	| 101 	|   98  	|
-| 10        	|        100       	| 102 	| 101 	|   98   	|
-| 100       	|        101       	| 101 	| 100 	|   92  	|
-| 1K        	|        81       	|  83 	|  82 	|   56   	|
-| 10K       	|        45       	|  45 	|  45 	|   18   	|
-| 100K      	|        46       	|  46 	|  44 	|   15   	|
-| 1M        	|        66        	|  67 	|  66 	|   20   	|
+| Size\flag 	|-O3 -fno-builtin  	|  -O2  | -Os   |   (none) 	|
+|-----------	|----------------:	|---:	|---:	|------:	|
+| 1         	|        99%       	| 100% 	| 101% 	|   100%  	|
+| 10        	|        99%       	|  99% 	| 100% 	|    99%  	|
+| 100       	|        99%       	|  99% 	|  99% 	|    95% 	|
+| 1K        	|        92%       	|  92% 	|  93% 	|    75% 	|
+| 10K       	|        63%      	|  63% 	|  62% 	|    30%  	|
+| 100K      	|        49%       	|  49% 	|  48% 	|    16%  	|
+| 1M        	|        59%       	|  59% 	|  58% 	|    18%  	|
 
 ### Test function
 
-	# include <stdio.h>
 	# include <time.h>
 	# include <string.h>
 	# include <stdlib.h>
-	# include <libft.h>
 
-	void	memccpy_speed_test(int len, int second, char *dst, char *src1, char *src2, void *(mem)(void *, const void *, int, size_t))
+	size_t	memccpy_speed_test(int len, int second, void *(mem)(void *, const void *, int, size_t))
 	{
-		clock_t			chrono;
-		clock_t			start;
-		unsigned char	chr;
-		size_t			i;
+		clock_t	chrono = 0;
+		clock_t	start = 0;
+		size_t	i = 0;
+		void	*dst;
+		void	*src1;
+		void	*src2;
 
-		chrono = 0;
-		chr = 0;
-		i = 0;
-		memset(src1, 0xff, len);
-		memset(src2, 0, len);
-		memset(dst, 0, len);
-		src1[len - 1] = 0;
-		src2[len - 1] = 0xff;
+		dst = malloc(len + 1);
+		src1 = malloc(len + 1);
+		src2 = malloc(len + 1);
+		if (!dst || !src1 || !src2)
+			exit(1);
+		memset(src1, 0xff, len + 1);
+		memset(src2, 0, len + 1);
+		memset(dst, 0, len + 1);
+		((char *)src1)[len] = 0;
+		((char *)src2)[len] = 0xff;
 		start = clock();
 		while (chrono < second * CLOCKS_PER_SEC)
 		{
 			if (i % 2)
-				mem(dst, src1, 0,len);
+				mem(dst, src1, 0, len + 1);
 			else
-				mem(dst, src2, 0xf, len);
+				mem(dst, src2, 0xff, len + 1);
 			i++;
 			chrono = clock() - start;
 		}
-		printf("%zu\n", i);
+		free(dst);
+		free(src1);
+		free(src2);
+		return (i);
 	}
 
 # Other implementations
