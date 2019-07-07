@@ -39,7 +39,7 @@ A second non-requested behavior was originally present:
 
 2.	**A *NULL ap* pointer causes the function to end immediately.**
 This behavior prevented the function from crashing if a *NULL ap* parameter was sent.
-But it would hide errors in an abnormal scenario.
+But it would hide errors in abnormal scenarios.
 
 # Note
 
