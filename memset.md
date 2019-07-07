@@ -12,8 +12,6 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 
 # Basic implementation
 
-A straightforward implementation of *memset*() uses the C data type * unsigned char* to write **1 byte per iteration**. 
-
 	#include <string.h>
 	
 	void	*ft_memset(void *s, int c, size_t n)
@@ -27,13 +25,6 @@ A straightforward implementation of *memset*() uses the C data type * unsigned c
 	}
 
 # Improved implementation
-
-+ It is usually possible to write ***N* bytes per iteration** without increasing the time length of the iteration.
-The *N* value is [architecture-dependent]( https://en.wikipedia.org/wiki/Word_(computer_architecture) ).
-+ However, the time length of the iteration will increase if the memory [is misaligned]( https://en.wikipedia.org/wiki/Data_structure_alignment ).
-+ Optimization such as [loop unrolling]( https://en.wikipedia.org/wiki/Loop_unrolling ) are left to the compiler.
-
-The following implementation is written for a *x64* architecture (*N* = 8) with potential memory misalignement.
 
 	#include <string.h>
    
