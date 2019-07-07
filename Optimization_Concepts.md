@@ -30,7 +30,7 @@ A *word loop* will process more data at each iteration. *Word loops* are very ef
 
 Most optimizations in the *libft* library consist in translating *byte loops* into *word loops* when possible.
 
-# Data Alignement
+# Data Alignment
 
 ### Definition
 
