@@ -11,9 +11,9 @@ From [The Open Group Base Specifications issue 6, 2004]( https://pubs.opengroup.
 
 # Notes
 
-This official version of this function has been depreciated. It is no longer found in recent versions of the POSIX manual.
+The official version of this function has been depreciated. It is no longer found in recent versions of the POSIX manual.
 
-In this library, the following calls are equivalent:
+The following calls are equivalent:
 
 	ft_bzero(s, n);
 	ft_memset(s, 0, n);
