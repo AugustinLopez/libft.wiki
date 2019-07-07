@@ -1,9 +1,9 @@
-Some *de facto standard* exists regarind computer architecture especially among personal computer:
-but most concepts presented here are **hardware-dependent**.
+Some *de facto standard* exists regarding computer architecture, especially among personal computer,
+but most concepts presented here remain **hardware-dependent**.
 The *libft* library was developped on a **x86-64** (*also called **x64***) system:
 good performance are unlikely on other architecture.
 
-### Table of content
+### Table of contents
 
  + [Word Vs Byte](#word-vs-byte)
  + [Data Alignment](#data-alignment)
@@ -20,7 +20,7 @@ It has been used historically to encode a single character of text in a computer
 A [**word**]( https://en.wikipedia.org/wiki/Word_(computer_architecture) ) is the base unit of data used by a computer architectures. It is usually the largest piece of data that can be transferred to and from
 working memory in a single operation. The size of a word on a modern computer architecture is generally the *size of a byte multiplied by a power of two*.
 
-In this library the reference values are **8-bits bytes** (also called an *octet*) and **64-bits words**.
+In this library the reference values are **8-bits byte** (also called an *octet*) and **64-bits word**.
 
 ### Explanation
 
@@ -28,14 +28,14 @@ A *word* is the natural unit of data in a computer: compared to a *byte* it can 
 Any loop performed on a word-by-word basis will be *about as fast as* a loop performed on a byte-by-byte basis.
 A *word loop* will process more data at each iteration. *Word loops* are very efficient with large datasets.
 
-Most optimizations in the *libft* library consist in translating *byte loops* into *word loops* whenever possible.
+Most optimizations in the *libft* library consist in translating *byte loops* into *word loops* when possible.
 
 # Data Alignement
 
 ### Definition
 
 + [**Data structure alignment**]( https://en.wikipedia.org/wiki/Data_structure_alignment ) refers to the way data is arranged and accessed in computer memory.
-A modern computer hardware will perform read and write operation more efficiently when the data is *aligned*.
+A modern computer hardware will perform read and write operations more efficiently when the data is *aligned*.
 + A data is generally assumed to be **aligned** if its [**memory address**]( https://en.wikipedia.org/wiki/Memory_address )
 is a multiple of its [**data size**]( https://en.wikipedia.org/wiki/C_data_types#Size_and_pointer_difference_types ). 
 The natural unit of memory address and data size is the **byte**.
@@ -79,7 +79,7 @@ If we count on the leniency of the *bound checking*, we can still translate *byt
 
 This concept is used extensively to optimize our *string* functions, but this behavior remains undefined according to the C Standard.
 Such optimization would be more common in the *Assembly* language with different paradigms in mind.
-See the following post on *Stackoverflow* for more details:
+See the following posts on *Stackoverflow* for more details:
 [[1]( https://stackoverflow.com/questions/20312340/why-does-this-implementation-of-strlen-work )]
 [[2]( https://stackoverflow.com/questions/31062721/how-dangerous-is-this-faster-strlen )]
 [[3]( https://stackoverflow.com/questions/25566302/vectorized-strlen-getting-away-with-reading-unallocated-memory )]
