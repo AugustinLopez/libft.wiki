@@ -7,7 +7,7 @@ good performance are unlikely on other architecture.
 
  + [Word Vs Byte](#word-vs-byte)
  + [Data Alignment](#data-alignment)
- + [Buffer Over-read](#buffer-over-read)
+ + [Buffer Over-Read](#buffer-over-read)
  + [*Further Reading*](#further-reading)
 
 # Word VS Byte
@@ -55,7 +55,7 @@ data types whose size are between *byte size* and *word size* can be used.
 Such optimizations introduce numerous edge cases and increase code size and complexity;
 no such implementation has been written in this library as of *July 2019*.
 
-# Buffer Over-read
+# Buffer Over-Read
 
 ### Definition
 
