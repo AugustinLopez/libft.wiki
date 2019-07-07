@@ -15,8 +15,8 @@ The official version of this function has been depreciated. It is no longer foun
 
 The following calls are equivalent:
 
-	ft_bzero(s, n);
-	ft_memset(s, 0, n);
+	bzero(s, n);
+	memset(s, 0, n);
 	
 Please refer to the [*memset*]( https://github.com/AugustinLopez/libft/wiki/memset )() page.
 
