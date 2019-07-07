@@ -52,7 +52,7 @@ the memory address is aligned on a *word basis*.
 
 It is not uncommon that two addresses cannot be both aligned on a *word basis*. To optimize memory access in such scenario,
 data types whose size are between *byte size* and *word size* can be used. 
-Such optimizations introduce numerous edge cases and increase code size and complexity;
+Such optimizations introduce new edge cases and increase code size and complexity;
 no such implementation has been written in this library as of *July 2019*.
 
 # Buffer Over-Read
