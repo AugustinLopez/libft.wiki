@@ -84,7 +84,9 @@ See the following posts on *Stackoverflow* for more details:
 [[2]( https://stackoverflow.com/questions/31062721/how-dangerous-is-this-faster-strlen )]
 [[3]( https://stackoverflow.com/questions/25566302/vectorized-strlen-getting-away-with-reading-unallocated-memory )]
 [[4]( https://stackoverflow.com/questions/15261472/exceeding-array-bound-in-c-why-does-this-not-crash )]
-[[5]]( https://stackoverflow.com/questions/37800739/is-it-safe-to-read-past-the-end-of-a-buffer-within-the-same-page-on-x86-and-x64 )
+[[5]]( https://stackoverflow.com/questions/37800739/is-it-safe-to-read-past-the-end-of-a-buffer-within-the-same-page-on-x86-and-x64 ).
+
+It is likely that garbage values will be read after the buffer boundary, triggering a lot of warning from debugger such as *valgrind*. A crude workaround for this particular program is to use the **--undef-value-errors=no** to silence those warning.
 
 # Further Reading
 + [ISO/IEC C Standard]( http://www.iso-9899.info/wiki/The_Standard ): the [Standard C99]( http://www.open-std.org/jtc1/sc22/WG14/www/docs/n1256.pdf ) is available for free
