@@ -10,6 +10,7 @@ From the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master
 | **Return value** 		| The allocated memory area.                                                                                                                       	|
 | **Libc Functions** 	| *malloc(3)*                                                                                                                  	|
 
+*Relevant wiki: [bzero]( https://github.com/AugustinLopez/libft/wiki/bzero ).*
 
 # Implementation
 
@@ -27,6 +28,6 @@ From the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master
 		return (p);
 	}
 	
-# Note
+# Further Reading
 
-The *memalloc*() function is a wrapper around the *malloc*() and [*bzero*]( https://github.com/AugustinLopez/libft/wiki/bzero )() functions.
+- [Uninitialized variables]( https://en.wikipedia.org/wiki/Uninitialized_variable )

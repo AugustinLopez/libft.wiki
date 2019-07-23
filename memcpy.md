@@ -13,9 +13,11 @@ If copying takes place between objects that overlap, the behavior is undefined.
 
 # Implementation
 
-*For more information, please refer to the [Optimization Concepts]( https://github.com/AugustinLopez/libft/wiki/Optimization_Concepts ) page.*
-
 ### Basic implementation
+
+*Relevant concepts: [Operator precedence]( https://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B#Operator_precedence ),
+[type casting]( https://en.wikipedia.org/wiki/Type_conversion#C-like_languages ),
+[restrict keyword]( https://en.wikipedia.org/wiki/Restrict ).*
 
 	#include <string.h>
 	
@@ -32,6 +34,8 @@ If copying takes place between objects that overlap, the behavior is undefined.
 	}
 
 ### Improved implementation
+
+*For more information, please refer to the [Optimization Concepts]( https://github.com/AugustinLopez/libft/wiki/Optimization_Concepts ) page.*
 
 	#include <string.h>
 	#include <stdint.h>
