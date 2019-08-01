@@ -22,7 +22,7 @@ From the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master
 	{
 		void	*p;
 	
-		if (!(p = (void*)malloc(size)))
+		if (!(p = (void *)malloc(size)))
 			return (NULL);
 		ft_bzero(p, size);
 		return (p);
