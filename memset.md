@@ -42,8 +42,8 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 
 	void	*ft_memset(void *s, int c, size_t n)
 	{
-		uint64_t		c_each_byte;
-		uint64_t		*pll;
+		uint64_t	c_each_byte;
+		uint64_t	*pll;
 		unsigned char	*pc;
 		
 		pc = (unsigned char *)s;
