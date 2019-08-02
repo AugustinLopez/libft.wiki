@@ -42,8 +42,8 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 
 	void	*ft_memset(void *s, int c, size_t n)
 	{
-		uint64_t		c_each_byte;
-		uint64_t		*pll;
+		uint64_t	c_each_byte;
+		uint64_t	*pll;
 		unsigned char	*pc;
 		
 		pc = (unsigned char *)s;
@@ -111,10 +111,10 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 	size_t	memset_speed_test(int len, int second, void *(mem)(void *, int, size_t))
 	{
 		unsigned char	chr = 0;
-		clock_t			chrono = 0;
-		clock_t			start = 0;
-		size_t			i = 0;
-		void			*buff;
+		clock_t		chrono = 0;
+		clock_t		start = 0;
+		size_t		i = 0;
+		void		*buff;
 
 		if (!(buff = malloc(len)))
 			exit(1);
