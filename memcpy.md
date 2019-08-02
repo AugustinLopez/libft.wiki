@@ -147,3 +147,4 @@ If copying takes place between objects that overlap, the behavior is undefined.
 
 # Further reading
 + [Optimizing Memcpy improves speed]( https://www.embedded.com/design/configurable-systems/4024961/Optimizing-Memcpy-improves-speed ): Michael Morrow, April 2004.
++ [What's missing/sub-optimal in this memcpy implementation?]( https://stackoverflow.com/questions/26246040/whats-missing-sub-optimal-in-this-memcpy-implementation/26256216 ): question by einpoklum, October 2014.
