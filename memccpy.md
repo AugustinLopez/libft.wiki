@@ -22,13 +22,13 @@ in *s1*, or a null pointer if *c* was not found in the first *n* bytes of *s2*.
 *Relevant concepts: [Operator precedence]( https://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B#Operator_precedence ),
 [type casting]( https://en.wikipedia.org/wiki/Type_conversion#C-like_languages ),
 [const keyword](https://en.wikipedia.org/wiki/Const_(computer_programming) ),
-[restrict keyword]( https://en.wikipedia.org/wiki/Restrict ).*
+[restrict keyword]( https://en.wikipedia.org/wiki/Restrict ). The use of the restrict keyword if forbidden by the libft subject.*
 
 ### Basic implementation
 
 	#include <string.h>
 	
-	void *ft_memccpy(void *restrict s1, const void *restrict s2, int c, size_t n)
+	void *ft_memccpy(void *s1, const void *s2, int c, size_t n)
 	{
 		unsigned char	*cs1;
 		unsigned char	*cs2;
@@ -52,7 +52,7 @@ in *s1*, or a null pointer if *c* was not found in the first *n* bytes of *s2*.
 	#include <string.h>
 	#include <stdint.h>
 	
-	void	*ft_memccpy(void *restrict s1, const void *restrict s2, int c, size_t n)
+	void	*ft_memccpy(void *s1, const void *s2, int c, size_t n)
 	{
 		unsigned char	*cs1;
 		unsigned char	*cs2;

@@ -17,11 +17,11 @@ If copying takes place between objects that overlap, the behavior is undefined.
 
 *Relevant concepts: [Operator precedence]( https://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B#Operator_precedence ),
 [type casting]( https://en.wikipedia.org/wiki/Type_conversion#C-like_languages ),
-[restrict keyword]( https://en.wikipedia.org/wiki/Restrict ).*
+[restrict keyword]( https://en.wikipedia.org/wiki/Restrict ): the use of the restrict keyword is forbidden by the libft subject.*
 
 	#include <string.h>
 	
-	void	*ft_memcpy(void *restrict s1, const void *restrict s2, size_t n)
+	void	*ft_memcpy(void *s1, const void *s2, size_t n)
 	{
 		unsigned char	*cs1;
 		unsigned char	*cs2;
@@ -40,7 +40,7 @@ If copying takes place between objects that overlap, the behavior is undefined.
 	#include <string.h>
 	#include <stdint.h>
 
-	void	*ft_memcpy(void *restrict s1, const void *restrict s2, size_t n)
+	void	*ft_memcpy(void *s1, const void *s2, size_t n)
 	{
 		unsigned char	*cs1;
 		unsigned char	*cs2;
