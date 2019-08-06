@@ -26,7 +26,8 @@ In this library the reference values are **8-bits byte** (also called an *octet*
 
 A *word* is the natural unit of data in a computer: compared to a *byte* it can be accessed and modified without additional instruction.
 Any loop performed on a word-by-word basis will be *about as fast as* a loop performed on a byte-by-byte basis.
-A *word loop* will process more data at each iteration. *Word loops* are very efficient with large datasets.
+A *word loop* will process more data at each iteration. Because processing a word requires additional computations, a *word loop* is usually less efficient
+with small datasets. The increase in efficiency becomes very noticiable with large datasets.
 
 Most optimizations in the *libft* library consist in translating *byte loops* into *word loops* when possible.
 
@@ -51,7 +52,8 @@ Most optimizations based on a *word loop* optimization start with an *alignment 
 the memory address is aligned on a *word basis*.
 
 It is not uncommon that two addresses cannot be both aligned on a *word basis*. To optimize memory access in such scenario,
-data types whose size are between *byte size* and *word size* can be used. 
+data types whose size are between *byte size* and *word size* can be used, and the [system endianness]( https://en.wikipedia.org/wiki/Endianness ) must be taken
+into account.
 Such optimizations introduce new edge cases and increase code size and complexity;
 no such implementation has been written in this library as of *July 2019*. In this scenario, we fall back to a *byte loop*.
 
@@ -86,7 +88,7 @@ See the following posts on *Stackoverflow* for more details:
 [[4]( https://stackoverflow.com/questions/15261472/exceeding-array-bound-in-c-why-does-this-not-crash )]
 [[5]]( https://stackoverflow.com/questions/37800739/is-it-safe-to-read-past-the-end-of-a-buffer-within-the-same-page-on-x86-and-x64 ).
 
-Unitialized values might be read after the buffer boundary, triggering warnings from debugger such as *valgrind*. Those warning can be silenced with the flag **--undef-value-errors=no**.
+Unitialized values will be read after the buffer boundary, triggering warnings from debugger such as *valgrind*. Those warning can be silenced with the flag **--undef-value-errors=no**.
 
 # Further Reading
 + [ISO/IEC C Standard]( http://www.iso-9899.info/wiki/The_Standard ): the [Standard C99]( http://www.open-std.org/jtc1/sc22/WG14/www/docs/n1256.pdf ) is available for free
