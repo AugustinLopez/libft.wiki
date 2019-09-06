@@ -1,6 +1,6 @@
 # Introduction
 
-The version implemented in this libft present the following prototype. It is not the one from the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master/rcs/libft.pdf ):
+The version implemented in this libft is not the one from the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master/rcs/libft.pdf ):
 
     #include "libft.h"
 
