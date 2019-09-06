@@ -1,76 +1,29 @@
 # Introduction
 
-From the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master/rcs/libft.pdf ):
+The versions implemented in this libft is not the one from the [libft PDF subject]( https://github.com/AugustinLopez/libft/blob/master/rcs/libft.pdf ):
 
-| Name                  | ft_putstr                                         |
-|---------------------- | ------------------------------------------------	|
-| **Prototype**	 	  	| void ft_putstr(char const \*s);             		|
-| **Description**	  	| Outputs the string s to the standard output.		|
-| **Param. #1**  	  	| The string to output. 	                   		|
-| **Return value** 		| None.                                       		|
-| **Libc Functions** 	| *write(2)*.                                 		|
+    #include "libft.h"
 
-| Name                  | ft_putstr_fd                                      |
-|---------------------- | ------------------------------------------------	|
-| **Prototype**	 	  	| void ft_putstr_fd(char const \*s, int fd);   		|
-| **Description**	  	| Outputs the string s to the file descriptor fd.	|
-| **Param. #1**  	  	| The string to output. 	                   		|
-| **Param. #2**  	  	| The file descriptor.                        		|
-| **Return value** 		| None.                                       		|
-| **Libc Functions** 	| *write(2)*.                                 		|
+    ssize_t ft_putstr_fd(char const *s, int fd);
+    ssize_t ft_putendl_fd(char const *s, int fd);
 
-| Name                  | ft_putendl                                        |
-|---------------------- | ------------------------------------------------	|
-| **Prototype**	 	  	| void ft_putendl(char const \*s);             		|
-| **Description**	  	| Outputs the string s to the standard output followed by a '\n'.		|
-| **Param. #1**  	  	| The string to output. 	                   		|
-| **Return value** 		| None.                                       		|
-| **Libc Functions** 	| *write(2)*.                                 		|
-
-| Name                  | ft_putendl_fd                                     |
-|---------------------- | ------------------------------------------------	|
-| **Prototype**	 	  	| void ft_putendl_fd(char const \*s, int fd);   	|
-| **Description**	  	| Outputs the string s to the file descriptor fd followed by a '\n'.	|
-| **Param. #1**  	  	| The string to output. 	                   		|
-| **Param. #2**  	  	| The file descriptor.                        		|
-| **Return value** 		| None.                                       		|
-| **Libc Functions** 	| *write(2)*.                                 		|
-
-
-# Implementation
-
-	#include "libft.h"
-	#include <unistd.h>
-
-	void	ft_putstr_fd(char const *c, int fd)
-	{
-		int	ret;
-
-		ret = write(fd, c, ft_strlen(c));
-		//On some distribution, ignoring write return value may trigger compiler warning.
-		//Silencing those warning is necessary due to our mandatory compilation flags.
-		//The best solution would be to return ret, but the prototype should not be modified.
-		(void)ret;
-	}
-
-	void	ft_putendl_fd(char const *c, int fd)
-	{
-		int	ret;
-
-		ret = write(fd, c, ft_strlen(c));
-		ret += write(fd, "\n", 1);
-		(void)ret;
-	}
-
-
-
-# Note
+- The *ft_putstr_fd*() shall outputs the string pointed to by *s* to the file descriptor *fd*.
+- The *ft_putendl_fd*() shall outputs the string pointed to by *s*, followed by a **line feed**, to the file descriptor *fd*.
+- Upon successful completion, *ft_putstr_fd*() and *ft_putendl_fd*() shall return the number of bytes actually written to the file associated with *fd*. Otherwise, -1 shall be returned and *errno* set to indicate the error.
 
 The following calls are equivalent:
 
 	ft_putstr(s);
 	ft_putstr_fd(s, STDOUT_FILENO);
 
-
 	ft_putendl(s);
 	ft_putendl_fd(s, STDOUT_FILENO);
+
+# Note
+
+Beside the different prototype, this implementation introduces one non-requested behavior:
+
+- **The return value of *write*() is returned.**
+
+# Further Reading
+- [POSIX write]( https://pubs.opengroup.org/onlinepubs/009695399/functions/write.html )
