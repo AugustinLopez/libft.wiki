@@ -12,64 +12,9 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 
 # Implementation
 
-### Basic implementation
+**This implementation will not work on older and/or specialized hardware.**
 
-*Relevant concepts: [Operator precedence]( https://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B#Operator_precedence ),
-[type casting]( https://en.wikipedia.org/wiki/Type_conversion#C-like_languages ).*
-
-
-	#include <string.h>
-	
-	void	*ft_memset(void *s, int c, size_t n)
-	{
-		unsigned char	*pc;
-
-		pc = (unsigned char *)s;
-		while (n--)
-			*pc++ = (char)c;
-		return (s);
-	}
-	
-
-
-### Improved implementation
-
-*For more information, please refer to the [Optimization Concepts]( https://github.com/AugustinLopez/libft/wiki/Optimization_Concepts ) page.*
-
-
-	#include <string.h>
-	#include <stdint.h>
-
-	void	*ft_memset(void *s, int c, size_t n)
-	{
-		uint64_t	c_each_byte;
-		uint64_t	*pll;
-		unsigned char	*pc;
-		
-		pc = (unsigned char *)s;
-		if (n >= 8)
-		{
-			while (((uintptr_t)pc & 0x7))
-			{
-				*pc++ = (unsigned char)c;
-				--n;
-			}
-			c_each_byte = (unsigned char)c;
-			c_each_byte = (c_each_byte << 8) | c_each_byte;
-			c_each_byte = (c_each_byte << 16) | c_each_byte;
-			c_each_byte = (c_each_byte << 32) | c_each_byte;
-			pll = (uint64_t *)pc;
-			while (n >= 8)
-			{
-				*pll++ = c_each_byte;
-				n -= 8;
-			}
-			pc = (unsigned char *)pll;
-		}
-		while (n--)
-			*pc++ = (unsigned char)c;
-		return (s);
-	}
+This *memset*() can set up to 8 bytes per iteration. An alignment loop (that set the first bytes one by one) is performed when necessary. If the remaining bytes are less than *8*, the last bytes are set one by one.
 
 # Speed tests
 
@@ -90,7 +35,7 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 | 1M        	|        79%      	|   10% 	|  10% 	|     2%   	|
 
 
-### Improved implementation
+### Current implementation
 
 | Size\flag 	| -O3 -fno-builtin 	|  -O2  | -Os   |   (none) 	|
 |-----------	|---------------:	|----:	|---:	|------:	|
@@ -101,35 +46,6 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 | 10K       	|        98%        |  88% 	|  78% 	|   41%   	|
 | 100K      	|        99%       	|  74% 	|  57% 	|   17%   	|
 | 1M        	|        80%        |  68%	|  53% 	|   13%   	|
-
-### Test function
-
-	# include <time.h>
-	# include <string.h>
-	# include <stdlib.h>
-
-	size_t	memset_speed_test(int len, int second, void *(mem)(void *, int, size_t))
-	{
-		unsigned char	chr = 0;
-		clock_t		chrono = 0;
-		clock_t		start = 0;
-		size_t		i = 0;
-		void		*buff;
-
-		if (!(buff = malloc(len)))
-			exit(1);
-		memset(buff, 0, len);
-		start = clock();
-		while (chrono < second * CLOCKS_PER_SEC)
-		{
-			mem(buff, ++chr, len);
-			i++;
-			chrono = clock() - start;
-		}
-		free(buff);
-		return (i);
-	}
-
 
 # Other implementations
 + [Some example implementations of memset]( https://github.com/Smattr/memset )
