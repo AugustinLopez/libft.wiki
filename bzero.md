@@ -8,10 +8,11 @@ From [The Open Group Base Specifications issue 6, 2004]( https://pubs.opengroup.
 + The *bzero*() function shall place *n* zero-valued bytes in the area pointed to by *s*.
 + The *bzero*() function shall not return a value.
 + No error are defined.
++ **Legacy function**
 
 # Notes
 
-The official version of this function has been depreciated. It is no longer found in recent versions of the POSIX manual.
+The official version of this function has been deprecated. It is not part of the ISO standard, and it is no longer found in recent versions of the POSIX manual.
 
 The following calls are equivalent:
 
