@@ -14,7 +14,9 @@ From [The Open Group Base Specifications issue 7, 2018]( https://pubs.opengroup.
 
 **This implementation will not work on older and/or specialized hardware.**
 
-This *memset*() sets up to 8 bytes per iteration. An alignment loop is performed when necessary, setting the first byte one by one (up to 7 bytes). If the remaining bytes are less than *8*, the last bytes are set one by one (up to 7 bytes).
++ This *memset*() sets up to 8 bytes per iteration.
++ An alignment loop is performed when necessary, setting the first byte one by one (up to 7 bytes).
++ If the remaining bytes are less than *8*, the last bytes are set one by one (up to 7 bytes).
 
 # Speed tests
 
